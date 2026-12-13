@@ -1,24 +1,35 @@
 import Link from "next/link";
+import { callHref, callIsExternal } from "@/lib/site";
 import { Container } from "./ui";
 
 export function ClosingCta() {
   return (
-    <section className="bg-banana text-on-banana">
-      <Container className="py-20 sm:py-28">
-        <p className="font-mono text-xs uppercase tracking-[0.08em] opacity-70">Margin Leak Audit · free · 7 days</p>
-        <h2 className="display display-lg mt-6 max-w-[15ch]">Find out what you actually made last quarter.</h2>
-        <div className="mt-10 flex flex-wrap items-center gap-6">
-          <Link
-            href="/audit"
-            className="btn bg-[#111] text-[#FFD43B] shadow-[4px_4px_0_0_rgba(0,0,0,0.25)] hover:-translate-x-0.5 hover:-translate-y-0.5"
-          >
-            Claim an audit slot <span aria-hidden="true">→</span>
-          </Link>
-          <p className="max-w-sm text-sm">
-            True CM per delivered order, COD vs prepaid, your 10 worst RTO pincodes and your 5 least profitable SKUs.
+    <section className="px-4 pb-10 pt-16 sm:px-6 lg:px-10">
+      <div className="gold-band relative mx-auto max-w-[1240px] overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)]">
+        <div aria-hidden="true" className="grid-lines absolute inset-0 opacity-60" />
+        <Container className="relative py-20 text-center sm:py-28">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#5a4a00]">Margin Leak Audit · free</p>
+          <h2 className="display display-lg mx-auto mt-6 max-w-[16ch]">
+            Find out what you <em>actually</em> made last quarter.
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-[#3d3500]">
+            What you really make per order, cash on delivery vs prepaid, where returns hurt most, and your least profitable
+            products.
           </p>
-        </div>
-      </Container>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/audit" className="btn btn-primary">
+              Claim a free audit <span className="arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href={callHref}
+              {...(callIsExternal ? { target: "_blank", rel: "noopener" } : {})}
+              className="btn btn-ghost"
+            >
+              Book a call
+            </Link>
+          </div>
+        </Container>
+      </div>
     </section>
   );
 }

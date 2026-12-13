@@ -6,13 +6,15 @@ export const ogSize = { width: 1200, height: 630 };
 
 async function fonts() {
   const dir = path.join(process.cwd(), "assets/og");
-  const [black, medium] = await Promise.all([
-    fs.readFile(path.join(dir, "CabinetGrotesk-Black.ttf")),
-    fs.readFile(path.join(dir, "Satoshi-Medium.ttf")),
+  const [serif, serifItalic, sans] = await Promise.all([
+    fs.readFile(path.join(dir, "Zodiak-Regular.ttf")),
+    fs.readFile(path.join(dir, "Zodiak-Italic.ttf")),
+    fs.readFile(path.join(dir, "Switzer-Medium.ttf")),
   ]);
   return [
-    { name: "Cabinet", data: black, weight: 900 as const, style: "normal" as const },
-    { name: "Satoshi", data: medium, weight: 500 as const, style: "normal" as const },
+    { name: "Zodiak", data: serif, weight: 400 as const, style: "normal" as const },
+    { name: "Zodiak", data: serifItalic, weight: 400 as const, style: "italic" as const },
+    { name: "Switzer", data: sans, weight: 500 as const, style: "normal" as const },
   ];
 }
 
@@ -28,10 +30,10 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F3EFE6",
+          background: "linear-gradient(125deg, #FFFDF6 0%, #FFFDF6 45%, #FAF14C 85%, #F8D146 100%)",
           color: "#111",
           padding: "64px 72px",
-          fontFamily: "Satoshi",
+          fontFamily: "Switzer",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
@@ -43,16 +45,17 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
                 <path d="M26 20l2.5-4" stroke="#111" strokeWidth="3" strokeLinecap="round" />
               </g>
             </svg>
-            <span style={{ fontFamily: "Cabinet", fontSize: 40, letterSpacing: -1 }}>BuzBanana</span>
+            <span style={{ fontFamily: "Zodiak", fontSize: 42, letterSpacing: -1.5 }}>BuzBanana</span>
           </div>
           <span style={{ textTransform: "uppercase", letterSpacing: 2, fontSize: 22, color: "#5d5a53" }}>{kicker}</span>
         </div>
         <div
           style={{
-            fontFamily: "Cabinet",
+            fontFamily: "Zodiak",
             fontSize: size,
+            color: "#0c0c0e",
             lineHeight: 0.95,
-            letterSpacing: -3,
+            letterSpacing: -2.5,
             maxWidth: 1040,
             display: "flex",
           }}
@@ -60,7 +63,7 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
           {title}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 26 }}>
-          <div style={{ height: 18, width: 180, background: "#FFD43B", borderRadius: 999, border: "3px solid #111" }} />
+          <div style={{ height: 10, width: 120, background: "#0F4C3A", borderRadius: 999 }} />
           <span>True profit for Indian D2C brands · buzbanana.com</span>
         </div>
       </div>

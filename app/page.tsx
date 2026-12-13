@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { faqSchema, serviceSchema } from "@/lib/schema";
-import { sources, stats } from "@/lib/site";
+import { callHref, sources, stats } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
-import { Container, CtaButton, SectionLabel, SourceNote } from "@/components/ui";
+import { Container, CtaButton, SectionHead, SectionLabel, SourceNote } from "@/components/ui";
+import { DashboardPreview } from "@/components/DashboardPreview";
 import { DigestPhone } from "@/components/DigestPhone";
 import { CmLadder } from "@/components/CmLadder";
 import { Marquee } from "@/components/Marquee";
@@ -16,53 +17,45 @@ export const metadata = buildMetadata({
   title: "BuzBanana · True profit for Indian D2C brands",
   absoluteTitle: true,
   description:
-    "See your real contribution margin per order, SKU and channel after RTO, COD fees, marketplace and quick-commerce deductions and ads. A managed P&L for Indian D2C brands, sent to WhatsApp every Monday.",
+    "Your real contribution margin per order, SKU and channel, after RTO, COD fees, marketplace and quick-commerce deductions and ads. Managed profit analytics for D2C brands.",
   path: "/",
 });
 
-const screens = [
+const steps = [
   {
-    n: "A",
-    title: "Daily P&L",
-    body: "Yesterday's CM1, CM2 and CM3, month-to-date against target. The first thing you open.",
+    title: "Connect",
+    body: "View-only access to the tools you already use: your online store, courier, payment gateway and ad accounts. Marketplace and quick-commerce reports can simply be forwarded by email.",
   },
   {
-    n: "B",
-    title: "Channel P&L",
-    body: "Website, Amazon, Flipkart, Blinkit, Zepto and Instamart side by side, after every fee and deduction.",
+    title: "Check",
+    body: "We bring in your sales history and cross-check orders, returns and stock across every channel. If something doesn't add up, we fix it before you see it.",
   },
   {
-    n: "C",
-    title: "SKU profitability",
-    body: "CM2 by SKU with a plain verdict next to each one: kill, fix or scale.",
-  },
-  {
-    n: "D",
-    title: "RTO & COD",
-    body: "Returns by pincode, courier, campaign, and first versus repeat order. With the rupee cost.",
-  },
-  {
-    n: "E",
-    title: "Cohorts",
-    body: "Repeat rate and lifetime value measured in CM2, not revenue, by acquisition month and channel.",
+    title: "Deliver",
+    body: "Clear screens, a walkthrough for you and your team, and your first profit update, delivered the way you prefer.",
   },
 ];
 
-const steps = [
+const trust = [
   {
-    day: "Day 0",
-    title: "Connect",
-    body: "Read-only access to Shopify, Shiprocket, Razorpay, your ad accounts and marketplaces. Quick-commerce reports get forwarded to a private inbox.",
+    t: "Your customers stay private",
+    b: "Names, phone numbers and emails are scrambled or dropped the moment they arrive. The maths only needs a pincode.",
+    icon: "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z",
   },
   {
-    day: "Days 1–6",
-    title: "Reconcile",
-    body: "Twelve months of history pulled in. Nothing goes live until revenue matches Shopify and your gateway settlements within ±2%.",
+    t: "View-only access",
+    b: "Every connection is view-only. Nothing can change an order, an ad or a price.",
+    icon: "M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zm10 3a3 3 0 100-6 3 3 0 000 6z",
   },
   {
-    day: "Days 7–10",
-    title: "Deliver",
-    body: "Five dashboards, a walkthrough with you and one operator, and the first Monday digest on WhatsApp.",
+    t: "Ready for India's data law",
+    b: "A proper data agreement that meets the DPDP Act, India's data protection law, signed before we start.",
+    icon: "M7 3h7l5 5v13H7V3zm7 0v5h5M10 13h6M10 17h6",
+  },
+  {
+    t: "Deleted when you leave",
+    b: "If you leave, your data goes. The dashboards and models built for you are yours to keep.",
+    icon: "M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13",
   },
 ];
 
@@ -73,190 +66,258 @@ export default function Home() {
       <JsonLd data={faqSchema()} />
 
       {/* ---------- Hero ---------- */}
-      <Container className="hero-fit flex flex-col justify-center py-6 lg:py-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="hero-copy flex flex-col justify-center lg:col-span-7">
-            <p className="eyebrow mb-[2.2svh]">For Indian D2C brands doing ₹10–100 Cr</p>
-            <h1 className="display hero-title">
-              Your ROAS looks great. Your <Scribble>margin</Scribble> doesn&apos;t.
-            </h1>
-            <p className="lede mt-[3svh] max-w-xl text-muted">
-              BuzBanana joins Shopify, Shiprocket, Razorpay, your ads, Amazon, Flipkart and Blinkit into one
-              contribution margin P&amp;L, adjusted for RTO. Per order, per SKU, per channel. Every Monday it lands on
-              your WhatsApp.
-            </p>
-            <div className="mt-[4svh] flex flex-wrap items-center gap-x-5 gap-y-3">
-              <CtaButton />
-              <Link href="/rto-calculator" className="link font-semibold">
-                Or work out your RTO cost first
-              </Link>
+      <section className="aurora relative overflow-hidden">
+        <div aria-hidden="true" className="grid-lines absolute inset-0" />
+        <Container className="hero-fit relative flex flex-col justify-center py-8 lg:py-10">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="hero-copy flex flex-col justify-center lg:col-span-6">
+              <SectionLabel>Profit analytics for growing D2C brands</SectionLabel>
+              <h1 className="display hero-title metal mt-[2.6svh]">
+                Your ROAS looks great. Your <Scribble><em>margin</em></Scribble> doesn&apos;t.
+              </h1>
+              <p className="lede mt-[3svh] max-w-xl text-muted">
+                BuzBanana shows what you really earn on every order, after returns, courier costs, marketplace fees and
+                ads. Across your website, marketplaces and quick-commerce apps, on a live dashboard or a short update by
+                email or WhatsApp.
+              </p>
+              <div className="mt-[4svh] flex flex-wrap items-center gap-3">
+                <CtaButton>Get a free margin audit</CtaButton>
+                <CtaButton href={callHref} variant="ghost">
+                  Book a call
+                </CtaButton>
+              </div>
+              <p className="mt-[2.4svh] flex items-center gap-2 text-sm text-muted">
+                <svg viewBox="0 0 16 16" className="h-4 w-4 text-accent" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Free, view-only access. You keep the report either way.
+              </p>
             </div>
-            <p className="mt-[2.2svh] text-sm text-muted">Free, 7 days, read-only access. You keep the report either way.</p>
-          </div>
-          <div className="hero-phone lg:col-span-5">
-            <DigestPhone />
-          </div>
-        </div>
-      </Container>
-
-      {/* ---------- 01 The leak ---------- */}
-      <Container className="py-16">
-        <SectionLabel n="01">The leak</SectionLabel>
-        <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <h2 className="display display-md lg:col-span-5">
-            Your margin gets spent in places no single tool looks.
-          </h2>
-          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:col-span-7">
-            <Stat
-              big={`${stats.codRto}%`}
-              title="of COD orders come back"
-              body={`Against ${stats.prepaidRto}% for prepaid. Most dashboards still count them as revenue.`}
-              source={sources.clickpost}
-              d={0}
-            />
-            <Stat
-              big={`₹${stats.costPerRto}`}
-              title="lost on every RTO"
-              body="Two-way shipping, COD handling, packaging and stock that comes back damaged."
-              source={sources.clickpost}
-              d={1}
-            />
-            <Stat
-              big={stats.qcommTake}
-              title="of quick-commerce selling price"
-              body={`Commission of ${stats.qcommCommission} plus ads, before your product cost. Paid out on settlements you have to untangle.`}
-              source={sources.startuptalky}
-              d={2}
-            />
-            <Stat
-              big={stats.marketplaceLeak}
-              title="of marketplace revenue, gone quietly"
-              body="Commission, closing, shipping and return deductions that never get checked against what you were owed."
-              source={sources.unicommerce}
-              d={3}
-            />
-          </div>
-        </div>
-      </Container>
-
-      {/* ---------- 02 The ladder ---------- */}
-      <Container className="pt-16">
-        <SectionLabel n="02">Where ₹1,000 goes</SectionLabel>
-        <h2 className="display display-md mt-10 max-w-[18ch]">Follow one order all the way to the bank.</h2>
-      </Container>
-      <Container>
-        <CmLadder />
-      </Container>
-
-      {/* ---------- 03 What you get ---------- */}
-      <Container className="py-16">
-        <SectionLabel n="03">What you get</SectionLabel>
-        <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="display display-md">Five screens. One message.</h2>
-            <p className="mt-6 text-lg text-muted">
-              Not twenty dashboards nobody opens. Five screens that answer the questions you actually ask, plus a
-              Monday message with five numbers and one thing to do, in rupees.
-            </p>
-            <div className="note mt-10 w-fit max-w-xs rotate-[2deg] rounded-sm p-5">
-              <p className="font-display text-xl font-extrabold leading-tight">The WhatsApp digest is the part founders actually read.</p>
-              <p className="mt-2 text-sm">So it gets the most care.</p>
+            <div className="hero-visual pb-10 lg:col-span-6 lg:pb-0">
+              <DashboardPreview />
             </div>
           </div>
-          <ol className="lg:col-span-7 lg:col-start-6">
-            {screens.map((s, i) => (
-              <li
-                key={s.n}
-                data-reveal
-                style={{ "--d": i } as React.CSSProperties}
-                className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-rule py-7 last:border-b"
-              >
-                <span className="num pt-1 text-sm text-muted">{s.n}</span>
-                <div>
-                  <h3 className="font-display text-3xl font-extrabold tracking-tight transition-colors group-hover:text-muted">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 max-w-lg text-muted">{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Container>
+        </Container>
+      </section>
 
       <Marquee />
 
-      {/* ---------- 04 How it works ---------- */}
-      <Container className="py-20">
-        <SectionLabel n="04">How it works</SectionLabel>
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="display display-md max-w-[16ch]">Live in ten working days. Reconciled before you see it.</h2>
-          <Link href="/how-it-works" className="link font-semibold">
-            The full onboarding plan
-          </Link>
+      {/* ---------- The leak ---------- */}
+      <Container className="py-20 sm:py-28">
+        <SectionHead kicker="The leak" title={<>Your margin gets spent where <em>no single tool</em> looks.</>} align="center">
+          Four places profit quietly disappears between the sale and your bank account.
+        </SectionHead>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat
+            big={`${stats.codRto}%`}
+            title="of cash-on-delivery orders come back"
+            body={`Against ${stats.prepaidRto}% for prepaid. Most dashboards still count them as sales.`}
+            source={sources.clickpost}
+            d={0}
+          />
+          <Stat
+            big={`₹${stats.costPerRto}`}
+            title="lost on every order that comes back"
+            body="Shipping both ways, cash-handling fees, packaging, and stock that returns damaged."
+            source={sources.clickpost}
+            d={1}
+          />
+          <Stat
+            big={stats.qcommTake}
+            title="of the shelf price on quick-commerce apps"
+            body={`Commission of ${stats.qcommCommission} plus ads, before your product cost.`}
+            source={sources.startuptalky}
+            d={2}
+          />
+          <Stat
+            big={stats.marketplaceLeak}
+            title="of marketplace sales, gone quietly"
+            body="Fees and deductions on every payout that nobody checks against what you were owed."
+            source={sources.unicommerce}
+            d={3}
+          />
         </div>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <div key={s.title} data-reveal style={{ "--d": i } as React.CSSProperties}>
-              <p className="num text-sm text-muted">{s.day}</p>
-              <h3 className="display mt-3 text-[clamp(2.5rem,5vw,4rem)]">{s.title}</h3>
-              <p className="mt-4 text-muted">{s.body}</p>
+      </Container>
+
+      {/* ---------- The ladder ---------- */}
+      <section className="bg-surface pt-20 sm:pt-28">
+        <Container>
+          <SectionHead kicker="Where ₹1,000 goes" title={<>Follow one order <em>all the way</em> to the bank.</>}>
+            Scroll to watch an ordinary order lose its margin, one cost at a time.
+          </SectionHead>
+        </Container>
+        <Container>
+          <CmLadder />
+        </Container>
+      </section>
+
+      {/* ---------- What you get: bento ---------- */}
+      <Container className="py-20 sm:py-28">
+        <SectionHead kicker="What you get" title={<>Clear screens. <em>One short update.</em></>} align="center">
+          Not endless dashboards nobody opens. A few clear screens that answer the questions you actually ask.
+        </SectionHead>
+
+        <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+          <Tile title="Daily profit" body="What you actually made yesterday after every cost, and how the month is tracking." d={0}>
+            <div className="flex items-end justify-between">
+              <p className="display text-5xl">₹1.9L</p>
+              <span className="chip text-accent">▲ 12% vs last week</span>
             </div>
-          ))}
+          </Tile>
+
+          <Tile title="Profit by channel" body="Your website, marketplaces and quick-commerce apps side by side, after each one takes its cut." d={1}>
+            <div className="space-y-2">
+              {[
+                ["Website", 82, "bg-accent"],
+                ["Amazon", 56, "bg-accent/60"],
+                ["Blinkit", 28, "bg-gold"],
+              ].map(([n, w, c]) => (
+                <div key={n as string} className="flex items-center gap-3 text-sm">
+                  <span className="w-16 text-muted">{n}</span>
+                  <span className="h-2 flex-1 rounded-full bg-surface">
+                    <span className={`block h-full rounded-full ${c}`} style={{ width: `${w}%` }} />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Tile>
+
+          {/* Tall tile: the update, as a phone */}
+          <div
+            data-reveal
+            style={{ "--d": 2 } as React.CSSProperties}
+            className="aurora aurora-soft card relative flex flex-col overflow-hidden p-7 lg:row-span-2"
+          >
+            <h3 className="text-xl font-semibold">Your profit update</h3>
+            <p className="mt-2 text-muted">
+              The short version, wherever you&apos;ll see it: email, WhatsApp or your dashboard. Daily or weekly.
+            </p>
+            <div className="mt-8 flex flex-1 items-end justify-center">
+              <div className="w-full max-w-[300px] [zoom:0.86]">
+                <DigestPhone />
+              </div>
+            </div>
+          </div>
+
+          <Tile title="Profit by product" body="Every product with a plain verdict: push it, fix its price or costs, or stop selling it." d={3}>
+            <div className="flex flex-wrap gap-2">
+              <span className="chip !border-accent/30 !bg-accent-soft text-accent">Push · 12</span>
+              <span className="chip !border-gold/60 !bg-[#fff7d6] text-[#7a5b00]">Fix · 7</span>
+              <span className="chip !border-loss/25 !bg-[#fdecea] text-loss">Stop · 3</span>
+            </div>
+          </Tile>
+
+          <Tile
+            title="Returns & cash on delivery"
+            body="Which cities, couriers and campaigns bring orders that come back, and exactly what that costs."
+            d={4}
+          >
+            <div className="flex items-center justify-between rounded-xl border border-rule bg-bg px-4 py-3 text-sm">
+              <span>Patna &amp; Gaya pincodes</span>
+              <span className="font-mono text-loss">41% returned</span>
+            </div>
+          </Tile>
+        </div>
+
+        <div data-reveal className="card mt-4 flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-xl font-semibold">Repeat customers</h3>
+            <p className="mt-2 max-w-xl text-muted">
+              Who comes back, and how much profit, not just revenue, each month&apos;s new customers bring over time.
+            </p>
+          </div>
+          <div className="flex items-end gap-1.5" aria-hidden="true">
+            {[30, 42, 51, 58, 66, 71, 77, 82].map((h, i) => (
+              <span
+                key={i}
+                className="bar-grow w-5 rounded-md bg-gradient-to-t from-accent to-[#3f8a72]"
+                style={{ height: `${h * 0.9}px`, "--i": i } as React.CSSProperties}
+              />
+            ))}
+          </div>
         </div>
       </Container>
 
-      {/* ---------- 05 Pricing ---------- */}
-      <Container className="py-16">
-        <SectionLabel n="05">Pricing</SectionLabel>
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="display display-md max-w-[18ch]">Less than one analyst. Plus the pipelines.</h2>
-          <Link href="/pricing" className="link font-semibold">
-            Compare plans in detail
-          </Link>
-        </div>
-        <div className="mt-12">
-          <PricingTable compact />
-        </div>
-        <p className="mt-4 text-sm text-muted">
-          Prices in INR, excluding GST. Monthly in advance. No pricing by GMV or order count, ever.
-        </p>
-      </Container>
+      {/* ---------- How it works ---------- */}
+      <section className="bg-surface py-20 sm:py-28">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead kicker="How it works" title={<>Up and running fast. <em>Every number cross-checked.</em></>} />
+            <Link href="/how-it-works" className="link font-semibold">
+              The full onboarding plan →
+            </Link>
+          </div>
+          <ol className="relative mt-14 grid gap-4 md:grid-cols-3">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-[3.1rem] hidden h-px bg-gradient-to-r from-transparent via-gold to-transparent md:block" />
+            {steps.map((s, i) => (
+              <li key={s.title} data-reveal style={{ "--d": i } as React.CSSProperties} className="card card-lift relative p-7">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-b from-lemon to-gold font-mono text-sm font-semibold text-ink shadow-[var(--shadow-soft)]">
+                  0{i + 1}
+                </span>
+                <h3 className="display mt-6 text-4xl">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
 
-      {/* ---------- 06 Your data ---------- */}
-      <Container className="py-16">
-        <SectionLabel n="06">Your data</SectionLabel>
-        <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <h2 className="display display-md lg:col-span-5">Read-only. Hashed. Deleted when you leave.</h2>
-          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">
-            {[
-              ["No customer PII stored", "Names, phones and emails are hashed or dropped on arrival. The maths only needs pincode and a hashed ID."],
-              ["Read-only access", "Every connection is read-only. Nothing can change an order, an ad or a price."],
-              ["DPDP-ready contracts", "A data processing agreement with the security clauses the DPDP Rules expect, from client one."],
-              ["Deleted in 30 days", "If you leave, your data goes. The dashboards and models built for you are yours to keep."],
-            ].map(([t, b], i) => (
-              <li key={t} data-reveal style={{ "--d": i } as React.CSSProperties}>
-                <h3 className="text-lg font-bold">{t}</h3>
-                <p className="mt-2 text-muted">{b}</p>
+      {/* ---------- Plans ---------- */}
+      <section className="aurora aurora-soft py-20 sm:py-28">
+        <Container>
+          <SectionHead kicker="Plans" title={<>A plan built around <em>how you sell.</em></>} align="center">
+            Tell us where you sell and what you need. We&apos;ll send a plan and quote that fits.
+          </SectionHead>
+          <div className="mt-14">
+            <PricingTable compact />
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <CtaButton href={callHref}>Book a call for a custom plan</CtaButton>
+            <Link href="/pricing" className="link font-semibold">
+              Compare plans in detail
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- Your data ---------- */}
+      <Container className="py-20 sm:py-28">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHead kicker="Your data" title={<>View-only. Private. <em>Yours.</em></>} />
+            <Link href="/security" className="link mt-8 inline-block font-semibold">
+              How your data is handled →
+            </Link>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {trust.map((x, i) => (
+              <li key={x.t} data-reveal style={{ "--d": i } as React.CSSProperties} className="card p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                    <path d={x.icon} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <h3 className="mt-5 text-lg font-semibold">{x.t}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{x.b}</p>
               </li>
             ))}
           </ul>
         </div>
-        <Link href="/security" className="link mt-10 inline-block font-semibold">
-          How your data is handled
-        </Link>
       </Container>
 
       {/* ---------- FAQ ---------- */}
-      <Container className="py-16">
-        <SectionLabel n="07">Fair questions</SectionLabel>
-        <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <h2 className="display display-md lg:col-span-4">Things founders ask first.</h2>
-          <div className="lg:col-span-8">
-            <Faq />
+      <section className="bg-surface py-20 sm:py-28">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHead kicker="Fair questions" title={<>Things founders <em>ask first.</em></>} />
+            </div>
+            <div className="lg:col-span-8">
+              <Faq />
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
 
       <ClosingCta />
     </>
@@ -277,11 +338,23 @@ function Stat({
   d: number;
 }) {
   return (
-    <div data-reveal style={{ "--d": d } as React.CSSProperties} className="border-t border-rule pt-5">
-      <p className="num text-[clamp(3rem,6vw,4.5rem)] font-bold leading-none">{big}</p>
-      <h3 className="mt-3 text-lg font-bold">{title}</h3>
-      <p className="mt-2 text-muted">{body}</p>
-      <SourceNote source={source} className="mt-3" />
+    <div data-reveal style={{ "--d": d } as React.CSSProperties} className="card card-lift flex flex-col p-6">
+      <p className="display text-[clamp(3rem,5vw,4.25rem)] leading-none">{big}</p>
+      <h3 className="mt-4 font-semibold">{title}</h3>
+      <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{body}</p>
+      <SourceNote source={source} className="mt-auto pt-5" />
+    </div>
+  );
+}
+
+function Tile({ title, body, children, d }: { title: string; body: string; children: React.ReactNode; d: number }) {
+  return (
+    <div data-reveal style={{ "--d": d } as React.CSSProperties} className="card card-lift flex flex-col justify-between gap-8 p-7">
+      <div>
+        <h3 className="text-xl font-semibold">{title}</h3>
+        <p className="mt-2 leading-relaxed text-muted">{body}</p>
+      </div>
+      {children}
     </div>
   );
 }

@@ -11,20 +11,23 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
 
-const cabinet = localFont({
+// Display: Zodiak (Fontshare, ITF Free Font License): high-contrast serif with sharp, distinctive cuts.
+const zodiak = localFont({
   src: [
-    { path: "./fonts/CabinetGrotesk-Bold.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/CabinetGrotesk-Extrabold.woff2", weight: "800", style: "normal" },
-    { path: "./fonts/CabinetGrotesk-Black.woff2", weight: "900", style: "normal" },
+    { path: "./fonts/Zodiak-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/Zodiak-VariableItalic.woff2", weight: "100 900", style: "italic" },
   ],
-  variable: "--font-cabinet",
+  variable: "--font-zodiak",
   display: "swap",
 });
 
-const satoshi = localFont({
-  src: "./fonts/Satoshi-Variable.woff2",
-  weight: "300 900",
-  variable: "--font-satoshi",
+// Text: Switzer (Fontshare, ITF Free Font License): crisp Swiss neo-grotesk.
+const switzer = localFont({
+  src: [
+    { path: "./fonts/Switzer-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/Switzer-VariableItalic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-switzer",
   display: "swap",
 });
 
@@ -72,17 +75,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
-  ],
+  themeColor: "#fffdf6",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en-IN"
-      className={`${cabinet.variable} ${satoshi.variable} ${jetbrains.variable}`}
+      className={`${zodiak.variable} ${switzer.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-banana focus:px-4 focus:py-2 focus:text-on-banana"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
         >
           Skip to content
         </a>

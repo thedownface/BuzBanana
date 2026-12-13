@@ -8,7 +8,7 @@ import { Container, PageHero } from "@/components/ui";
 export const metadata = buildMetadata({
   title: "Notes on D2C margins, RTO and quick commerce",
   description:
-    "Plain-rupee notes for Indian D2C founders: contribution margin, COD RTO cost, quick-commerce fees, MER, POAS and CAC.",
+    "Plain-language notes for D2C founders: contribution margin, COD RTO cost, quick-commerce fees, MER, POAS and CAC.",
   path: "/blog",
 });
 
@@ -22,7 +22,7 @@ export default function BlogIndex() {
           { name: "Notes", path: "/blog" },
         ])}
       />
-      <PageHero eyebrow="Notes" title="Margin maths, in rupees.">
+      <PageHero eyebrow="Notes" title="Margin maths, made plain.">
         Working notes on what actually decides whether an Indian D2C brand makes money. No fluff, sources linked,
         numbers you can check.
       </PageHero>
@@ -34,7 +34,7 @@ export default function BlogIndex() {
               <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:gap-6">
                 <p className="num text-sm text-muted md:col-span-2">{formatDate(p.date)}</p>
                 <div className="md:col-span-8">
-                  <h2 className="font-display text-[clamp(1.6rem,3vw,2.5rem)] font-extrabold leading-[1.02] tracking-tight decoration-banana decoration-4 underline-offset-[6px] group-hover:underline">
+                  <h2 className="font-serif text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.02] decoration-banana decoration-4 underline-offset-[6px] group-hover:underline">
                     {p.title}
                   </h2>
                   <p className="mt-3 max-w-2xl text-muted">{p.description}</p>

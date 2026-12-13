@@ -30,8 +30,8 @@ export default function TermsPage() {
           Pilots and monthly plans are governed by a signed master services agreement, statement of work and data
           processing agreement. Where those documents differ from this page, they win.
         </p>
-        <h2>Prices</h2>
-        <p>Prices on this site are in Indian rupees and exclude 18% GST. They may change; signed agreements keep their price for their term.</p>
+        <h2>Fees</h2>
+        <p>Fees for pilots and plans are agreed in writing before any work starts, and exclude applicable taxes.</p>
         <h2>Trademarks</h2>
         <p>
           Platform names such as Shopify, Amazon, Flipkart, Blinkit, Zepto, Instamart, Meta and Google belong to their

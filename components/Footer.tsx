@@ -7,7 +7,8 @@ const cols = [
     title: "Product",
     links: [
       { href: "/how-it-works", label: "How it works" },
-      { href: "/pricing", label: "Pricing" },
+      { href: "/pricing", label: "Plans" },
+      { href: "/contact", label: "Book a call" },
       { href: "/audit", label: "Free margin audit" },
       { href: "/security", label: "Security & DPDP" },
     ],
@@ -34,12 +35,12 @@ const cols = [
 export function Footer() {
   const social = Object.entries(site.social).filter(([, url]) => url);
   return (
-    <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto max-w-[1320px] px-4 pt-16 sm:px-6 lg:px-10">
+    <footer className="mt-16 border-t border-rule bg-surface">
+      <div className="mx-auto max-w-[1240px] px-4 pt-16 sm:px-6 lg:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-3xl font-extrabold leading-tight tracking-tight">
-              Know what you actually made yesterday.
+            <p className="display text-[2.4rem] leading-[1.05]">
+              Know what you <em>actually</em> made yesterday.
             </p>
             <a href={`mailto:${site.email}`} className="link mt-4 inline-block text-lg">
               {site.email}
@@ -60,7 +61,7 @@ export function Footer() {
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="hover:underline hover:decoration-banana hover:decoration-2 hover:underline-offset-4">
+                    <Link href={l.href} className="text-muted transition-colors hover:text-accent">
                       {l.label}
                     </Link>
                   </li>
@@ -71,14 +72,14 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex items-end justify-between gap-4 overflow-hidden">
-          <p aria-hidden="true" className="display select-none text-[17.5vw] leading-[0.78] tracking-[-0.05em] lg:text-[13.6rem]">
+          <p aria-hidden="true" className="display metal select-none text-[18vw] leading-[0.8] tracking-[-0.04em] lg:text-[13.4rem]">
             BuzBanana
           </p>
           <BananaMark className="mb-[2vw] hidden h-24 w-24 shrink-0 rotate-12 sm:block" />
         </div>
         <div className="flex flex-col gap-2 border-t border-rule py-6 text-sm text-muted sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. Made in {site.city}.</p>
-          <p>Prices exclude 18% GST.</p>
+          <p>Custom plans for every brand. <Link href="/contact" className="underline underline-offset-2 hover:text-accent">Book a call</Link>.</p>
         </div>
       </div>
     </footer>

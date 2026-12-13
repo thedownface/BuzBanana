@@ -1,12 +1,12 @@
-// Single source of truth for brand facts, prices and the statistics quoted on the site.
-// Change a number here and the home page, pricing page, calculator defaults and schema all follow.
+// Single source of truth for brand facts, plans and the statistics quoted on the site.
+// Change a value here and the home page, plans page, calculator defaults and schema all follow.
 
 export const site = {
   name: "BuzBanana",
   url: "https://buzbanana.com",
   tagline: "True profit for Indian D2C brands",
   description:
-    "BuzBanana joins your Shopify, Shiprocket, Razorpay, Meta, Google, Amazon, Flipkart and quick-commerce data into one RTO-adjusted contribution margin P&L. Updated daily, sent to your WhatsApp every Monday.",
+    "BuzBanana joins your Shopify, Shiprocket, Razorpay, Meta, Google, Amazon, Flipkart and quick-commerce data into one RTO-adjusted contribution margin P&L. Updated daily, as a live dashboard or a summary by email or WhatsApp.",
   locale: "en_IN",
   city: "Bengaluru",
   region: "Karnataka",
@@ -16,6 +16,9 @@ export const site = {
     name: "Faizan",
     role: "Founder. Data engineer.",
   },
+  // Paste a Calendly / Cal.com / Google Calendar booking link here. While it's empty,
+  // every "Book a call" button goes to the /contact form instead.
+  bookingUrl: "",
   // Fill these in when the profiles exist. Empty strings are skipped everywhere.
   social: {
     linkedin: "",
@@ -26,7 +29,7 @@ export const site = {
 
 export const nav = [
   { href: "/how-it-works", label: "How it works" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/pricing", label: "Plans" },
   { href: "/rto-calculator", label: "RTO calculator" },
   { href: "/blog", label: "Notes" },
 ] as const;
@@ -69,10 +72,7 @@ export const stats = {
 export type Plan = {
   id: string;
   name: string;
-  price: string;
-  unit: string;
-  setup?: string;
-  priceValue: number; // lowest monthly (or one-off) INR value, for schema.org
+  bestFor: string;
   blurb: string;
   includes: string[];
   cta: { label: string; href: string };
@@ -82,70 +82,60 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     id: "pilot",
-    name: "Paid pilot",
-    price: "₹40k–60k",
-    unit: "one-off, 3–4 weeks",
-    priceValue: 40000,
+    name: "Pilot",
+    bestFor: "Try it on your own data",
     blurb:
-      "Your website, courier, payment gateway and ads joined into one P&L. Credited against month one if you continue.",
+      "A short, fixed engagement: your website, courier, payment gateway and ads joined into one P&L, so you can judge it on your own numbers.",
     includes: [
-      "Daily P&L, RTO & COD and SKU screens",
-      "Monday WhatsApp digest",
-      "Reconciled to Shopify and gateway settlements within ±2%",
-      "50% upfront, 50% on sign-off",
+      "Daily profit, returns and product screens",
+      "Profit update by email or WhatsApp, daily or weekly",
+      "Sales, returns and stock cross-checked before you see anything",
+      "Clear success criteria agreed up front",
     ],
-    cta: { label: "Start with a free audit", href: "/audit" },
+    cta: { label: "Get a custom plan", href: "/contact" },
   },
   {
     id: "pulse",
     name: "Profit Pulse",
-    price: "₹30,000",
-    unit: "/month",
-    setup: "+ ₹25,000 one-time setup",
-    priceValue: 30000,
+    bestFor: "Mostly selling on your own site",
     blurb: "For brands that sell mostly on their own site and want the real number every morning.",
     includes: [
-      "Shopify, Shiprocket, Razorpay, Meta and Google Ads",
-      "All five dashboards",
-      "Monday WhatsApp digest",
-      "30-minute monthly review",
+      "Your website, courier, payment gateway, and Meta and Google ads",
+      "All core dashboards",
+      "Profit update by email or WhatsApp, daily or weekly",
+      "Monthly review call",
     ],
-    cta: { label: "Book an audit", href: "/audit" },
+    cta: { label: "Get a custom plan", href: "/contact" },
   },
   {
     id: "omni",
     name: "Omnichannel P&L",
-    price: "₹60,000",
-    unit: "/month",
-    setup: "+ ₹50,000 one-time setup",
-    priceValue: 60000,
+    bestFor: "Website + marketplaces + quick commerce",
     blurb: "For brands on marketplaces and quick commerce who want every channel on one page.",
     includes: [
       "Everything in Profit Pulse",
-      "Amazon and Flipkart settlement reconciliation",
-      "1–2 quick-commerce feeds (Blinkit, Zepto, Instamart)",
-      "Cohorts and CM2 LTV by channel",
+      "Amazon and Flipkart payouts checked against what you're owed",
+      "Quick-commerce apps like Blinkit, Zepto or Instamart",
+      "Repeat-customer profit, by channel",
       "Weekly call",
     ],
-    cta: { label: "Book an audit", href: "/audit" },
+    cta: { label: "Get a custom plan", href: "/contact" },
     featured: true,
   },
   {
     id: "cfo",
     name: "CFO Pack",
-    price: "₹1.2L",
-    unit: "/month",
-    priceValue: 120000,
+    bestFor: "Fundraise, board or acquisition ahead",
     blurb: "For brands heading into a fundraise, board meeting or acquisition conversation.",
     includes: [
       "Everything in Omnichannel P&L",
-      "Full marketplace and quick-commerce reconciliation",
-      "Tally sync",
-      "Ask-your-P&L assistant over your own data",
+      "Every marketplace and quick-commerce payout checked",
+      "Ties into your accounts (e.g. Tally)",
+      "Ask questions about your numbers in plain English",
       "India-hosted option",
       "Board-ready monthly pack",
     ],
-    cta: { label: "Talk it through", href: "/audit" },
+    cta: { label: "Get a custom plan", href: "/contact" },
   },
 ];
 
@@ -169,8 +159,8 @@ export const channels = [
 
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "Shopify reports and a spreadsheet work fine for us. Why pay for this?",
-    a: "Shopify can't join ad spend, RTO, courier charges and marketplace fees per order and per SKU. The free audit puts your Shopify revenue next to your delivered CM2. The gap between the two is usually the surprise.",
+    q: "Our store reports and a spreadsheet work fine. Why pay for this?",
+    a: "Your store's reports can't see courier bills, returned orders, ad spend and marketplace fees together, per order and per product. The free audit puts the sales number you see today next to what you actually kept. The gap is usually the surprise.",
   },
   {
     q: "What happens to our customer data?",
@@ -178,23 +168,31 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Isn't this expensive?",
-    a: "It costs less than one analyst, and you also get the data engineering an analyst usually can't do. If the audit doesn't show recoverable margin worth at least five times the monthly fee, don't buy it.",
+    a: "It costs less than one analyst, and you also get the data setup an analyst usually can't build. If the audit doesn't show recoverable margin well above the monthly fee, don't buy it.",
   },
   {
     q: "We're about to hire an analyst.",
-    a: "Good. They'll use this instead of spending their first three months building pipelines. If you'd rather bring it all in-house later, there's a handover package: the dbt models and dashboards built for you are yours.",
+    a: "Good. They'll use this instead of spending their first months collecting data. If you'd rather bring it all in-house later, everything built for you is handed over and yours to keep.",
   },
   {
-    q: "We already use Triple Whale or Polar.",
-    a: "Keep it for attribution. BuzBanana covers what those tools don't see: COD and RTO, Indian marketplace settlements and quick-commerce payouts.",
+    q: "We don't use Shopify or Shiprocket. Will this work for us?",
+    a: "Yes. Those are just common examples. If your store, courier, payment gateway or marketplace lets you download a report, we can work with it. Tell us what you use on the audit form.",
   },
   {
-    q: "How do you get Blinkit, Zepto and Instamart data when they have no API?",
-    a: "You forward the purchase orders, sales reports and payment advices to a private inbox, or drop them in a shared folder. Per-platform parsers read them, map platform SKUs to yours and net off ad deductions and penalties.",
+    q: "We already have an analytics tool.",
+    a: "Keep it. Most are built for US brands and focus on which ad got the sale. BuzBanana covers what they don't see: cash on delivery, returned orders, Indian marketplace payouts and quick-commerce deductions.",
+  },
+  {
+    q: "How do you get numbers from Blinkit, Zepto and Instamart?",
+    a: "These apps don't connect directly to outside tools. Your team simply forwards the reports and payment statements they already get by email, and we take it from there, including the ad charges and penalties they deduct.",
   },
   {
     q: "How long until we see our numbers?",
-    a: "About ten working days. Twelve months of history is backfilled in the first three days, then nothing goes live until revenue reconciles to Shopify and your gateway settlements within ±2%.",
+    a: "Usually within a couple of weeks. We bring in your history first, then we cross-check sales, returns and stock so nothing goes live until it all adds up.",
+  },
+  {
+    q: "We're new, or haven't launched yet. Is this too early for us?",
+    a: "No. A few weeks of sales is enough to start, and the numbers get sharper every week. If you haven't launched, we set everything up before your first order, so you know your real profit per order from day one instead of finding out months later.",
   },
 ];
 
@@ -210,3 +208,7 @@ export function formatINRCompact(value: number): string {
   if (v >= 1e5) return `${sign}₹${(v / 1e5).toFixed(1)}L`;
   return sign + formatINR(v);
 }
+
+/** Where every "Book a call" button points: the booking link if set, otherwise the contact form. */
+export const callHref: string = site.bookingUrl || "/contact";
+export const callIsExternal = callHref.startsWith("http");

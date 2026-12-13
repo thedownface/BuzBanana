@@ -40,7 +40,7 @@ export function RtoCalculator() {
   const set = (k: keyof Inputs) => (n: number) => setV((s) => ({ ...s, [k]: n }));
 
   return (
-    <div className="grid gap-px overflow-hidden rounded-3xl border border-fg bg-fg lg:grid-cols-12">
+    <div className="grid gap-px overflow-hidden rounded-3xl border border-rule bg-rule shadow-[var(--shadow-lift)] lg:grid-cols-12">
       <div className="space-y-7 bg-bg p-6 sm:p-10 lg:col-span-6">
         <Field label="Shipped orders a month" value={v.orders} onChange={set("orders")} min={500} max={200000} step={500} format={(n) => n.toLocaleString("en-IN")} />
         <Field label="Average order value" value={v.aov} onChange={set("aov")} min={200} max={5000} step={50} format={formatINR} />

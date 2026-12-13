@@ -8,23 +8,23 @@ import { AuditForm } from "@/components/AuditForm";
 export const metadata = buildMetadata({
   title: "Free Margin Leak Audit for D2C brands",
   description:
-    "A free 7-day audit of your D2C margins from read-only data: true CM1, CM2 and CM3 per delivered order, COD vs prepaid, your 10 worst RTO pincodes and your least profitable SKUs.",
+    "A free audit of your D2C margins from read-only data: true CM1, CM2 and CM3 per delivered order, COD vs prepaid, your worst RTO pincodes and your least profitable SKUs.",
   path: "/audit",
 });
 
 const youGive = [
-  "Read-only Shopify access (a collaborator or custom-app token)",
-  "A Shiprocket API user",
-  "An ads export, or view access to Meta and Google Ads",
-  "Optional: a COGS sheet. Without one, I'll estimate and flag it.",
+  "View-only access to your online store (Shopify, WooCommerce or similar)",
+  "A view-only login for your courier or shipping partner",
+  "Your ad spend: view access to Meta and Google, or just a download",
+  "Optional: what each product costs you. Without it, I'll estimate and flag it.",
 ];
 
 const youGet = [
-  ["True CM1, CM2 and CM3", "per delivered order, for the last 90 days"],
-  ["COD vs prepaid", "margin, RTO rate and repeat rate, side by side"],
-  ["Your 10 worst RTO pincodes", "and what they cost you in rupees"],
-  ["Your 5 least profitable SKUs", "after shipping, returns and ads"],
-  ["Three actions", "each with an estimated ₹ impact"],
+  ["What you really make per order", "after product cost, shipping, returns and ads, across your recent orders"],
+  ["Cash on delivery vs prepaid", "which one actually makes you money, side by side"],
+  ["Your worst areas for returns", "by pincode, and what they cost you"],
+  ["Your least profitable products", "after shipping, returns and ads"],
+  ["What to fix first", "each with an estimated ₹ impact"],
 ];
 
 export default function AuditPage() {
@@ -37,11 +37,11 @@ export default function AuditPage() {
         ])}
       />
       <Container className="pb-10 pt-14 sm:pt-20">
-        <p className="eyebrow mb-6">Margin Leak Audit · free · 7 days · read-only</p>
+        <p className="eyebrow mb-6">Margin Leak Audit · free · read-only</p>
         <h1 className="display display-lg max-w-[13ch]">See where your margin actually goes.</h1>
         <p className="lede mt-8 max-w-2xl text-muted">
-          Give me read-only access for a week. You get a six-page report with your real contribution margin and the
-          three changes worth the most money. No pitch call unless you want one.
+          Give me read-only access for a short while. You get a clear report with your real contribution margin and
+          the changes worth the most money. No pitch call unless you want one.
         </p>
       </Container>
 
@@ -74,8 +74,8 @@ export default function AuditPage() {
               </ul>
             </section>
 
-            <section className="note rotate-[-1deg] rounded-sm p-6">
-              <p className="font-display text-xl font-extrabold">Your data, plainly</p>
+            <section className="note rounded-sm p-6">
+              <p className="font-serif text-xl">Your data, plainly</p>
               <p className="mt-2 text-sm leading-relaxed">
                 Everything is encrypted. Customer names, phone numbers and emails are never stored. If you don&apos;t
                 continue, everything is deleted after 30 days. NDA on request.{" "}
@@ -87,11 +87,11 @@ export default function AuditPage() {
           </div>
 
           <section className="lg:col-span-6 lg:col-start-7" aria-labelledby="form-title">
-            <div className="rounded-3xl border border-fg p-6 sm:p-10">
-              <h2 id="form-title" className="font-display text-3xl font-extrabold tracking-tight">
+            <div className="card rounded-3xl p-6 sm:p-10">
+              <h2 id="form-title" className="font-serif text-3xl">
                 Claim a slot
               </h2>
-              <p className="mt-2 text-muted">Best fit: ₹10–100 Cr brands on Shopify with meaningful COD.</p>
+              <p className="mt-2 text-muted">Best fit: growing brands selling online, especially with a good share of cash-on-delivery orders.</p>
               <div className="relative mt-8">
                 <AuditForm />
               </div>

@@ -1,7 +1,7 @@
 import { CountUp } from "./CountUp";
 import { BananaMark } from "./Logo";
 
-/** A phone showing the Monday WhatsApp-style digest, filled with demo data. */
+/** A phone showing the WhatsApp-style profit update, filled with demo data. */
 export function DigestPhone() {
   return (
     <figure className="relative mx-auto w-full max-w-[340px]">
@@ -14,7 +14,7 @@ export function DigestPhone() {
             </span>
             <div className="leading-tight">
               <p className="text-[0.95rem] font-bold">BuzBanana</p>
-              <p className="text-[0.7rem] opacity-70">Monday, 7:00 am</p>
+              <p className="text-[0.7rem] opacity-70">today at 8:00 am</p>
             </div>
           </div>
 
@@ -24,18 +24,18 @@ export function DigestPhone() {
             <div className="bubble-in relative max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[0.82rem] leading-snug shadow-sm">
               <p className="font-bold">Week 48 · your numbers</p>
               <dl className="mt-2 space-y-1">
-                <Row label="Delivered revenue" value={<CountUp value={1840000} format="lakh" />} />
-                <Row label="CM2" value={<><CountUp value={610000} format="lakh" /> <span className="text-black/50">(33%)</span></>} />
-                <Row label="CM3 after ads" value={<CountUp value={190000} format="lakh" />} />
+                <Row label="Sales delivered" value={<CountUp value={1840000} format="lakh" />} />
+                <Row label="Profit after delivery" value={<><CountUp value={610000} format="lakh" /> <span className="text-black/50">(33%)</span></>} />
+                <Row label="Profit after ads" value={<CountUp value={190000} format="lakh" />} />
                 <Row
-                  label="COD RTO"
+                  label="COD orders returned"
                   value={
                     <>
                       <CountUp value={24.1} format="pct" /> <span className="text-[#C2410C]">▲2.3</span>
                     </>
                   }
                 />
-                <Row label="Blinkit payout gap" value={<span className="num text-[#C2410C]">−₹38,200</span>} />
+                <Row label="Blinkit underpaid you" value={<span className="num text-[#C2410C]">₹38,200</span>} />
               </dl>
               <div className="mt-3 rounded-lg bg-[#FFF4C2] px-2.5 py-2">
                 <p className="font-bold">One thing to do</p>
@@ -44,13 +44,13 @@ export function DigestPhone() {
                   Saves about <span className="num font-bold">₹46k</span>/week.
                 </p>
               </div>
-              <p className="mt-1 text-right text-[0.62rem] text-black/40">7:00 ✓✓</p>
+              <p className="mt-1 text-right text-[0.62rem] text-black/40">8:00 ✓✓</p>
             </div>
           </div>
         </div>
       </div>
-      <figcaption className="note absolute -bottom-5 -left-3 rotate-[-4deg] rounded-sm px-3 py-2 text-xs font-bold sm:-left-10">
-        Demo data · a ₹30 Cr supplement brand
+      <figcaption className="note absolute -bottom-5 -left-3 rounded-sm px-3 py-2 text-xs font-bold sm:-left-10">
+        Example update · demo data for a ₹30 Cr brand
       </figcaption>
     </figure>
   );

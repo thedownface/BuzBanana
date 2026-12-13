@@ -51,6 +51,7 @@ export async function submitAudit(_prev: AuditState, formData: FormData): Promis
   }
 
   const d = parsed.data;
+  const isCall = formData.get("intent") === "call";
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.AUDIT_TO_EMAIL;
   const from = process.env.AUDIT_FROM_EMAIL ?? "BuzBanana <audit@buzbanana.com>";
@@ -81,7 +82,7 @@ export async function submitAudit(_prev: AuditState, formData: FormData): Promis
       from,
       to,
       replyTo: d.email,
-      subject: `Audit request: ${d.brand} (₹${d.revenue} Cr, COD ${d.cod}%)`,
+      subject: `${isCall ? "Call request" : "Audit request"}: ${d.brand} (₹${d.revenue} Cr, COD ${d.cod}%)`,
       text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
       html: `<table cellpadding="6" style="font-family:system-ui;font-size:14px">${rows
         .map(([k, v]) => `<tr><td style="color:#666">${escape(k)}</td><td><b>${escape(v)}</b></td></tr>`)

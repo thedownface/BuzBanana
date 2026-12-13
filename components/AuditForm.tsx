@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitAudit, type AuditState } from "@/app/audit/actions";
 
 const channelOptions = ["Amazon", "Flipkart", "Myntra", "Nykaa", "Blinkit", "Zepto", "Instamart", "Offline / retail"];
@@ -8,18 +8,22 @@ const channelOptions = ["Amazon", "Flipkart", "Myntra", "Nykaa", "Blinkit", "Zep
 const field =
   "mt-2 w-full rounded-xl border border-rule bg-bg px-4 py-3 text-base outline-none transition focus:border-fg focus:ring-2 focus:ring-banana";
 
-export function AuditForm() {
+export function AuditForm({ intent = "audit" }: { intent?: "audit" | "call" }) {
   const [state, action, pending] = useActionState<AuditState, FormData>(submitAudit, { status: "idle" });
-  const [startedAt, setStartedAt] = useState(0);
-  useEffect(() => setStartedAt(Date.now()), []);
+  // Records when the form became interactive (bot check). A ref avoids a re-render.
+  const startedAt = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (startedAt.current) startedAt.current.value = String(Date.now());
+  }, []);
 
   if (state.status === "ok") {
     return (
       <div className="rounded-3xl bg-banana p-8 text-on-banana sm:p-10" role="status">
         <p className="display text-5xl">Got it.</p>
         <p className="mt-4 text-lg">
-          I&apos;ll reply within one working day with a short access checklist. Nothing gets connected until you say
-          so.
+          {intent === "call"
+            ? "I'll reply within one working day with a few times for a call. Bring your questions; no slides, no pressure."
+            : "I'll reply within one working day with a short access checklist. Nothing gets connected until you say so."}
         </p>
       </div>
     );
@@ -35,7 +39,8 @@ export function AuditForm() {
   return (
     <form action={action} className="space-y-6" noValidate>
       {/* bot traps */}
-      <input type="hidden" name="t" value={startedAt} />
+      <input ref={startedAt} type="hidden" name="t" defaultValue="0" />
+      <input type="hidden" name="intent" value={intent} />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company URL
@@ -78,7 +83,7 @@ export function AuditForm() {
           {err("revenue")}
         </label>
         <label className="block font-semibold">
-          Share of orders on COD
+          Share of cash-on-delivery orders
           <select name="cod" required defaultValue="" className={field} aria-describedby="cod-err">
             <option value="" disabled>
               Pick a range
@@ -127,12 +132,12 @@ export function AuditForm() {
 
       <div className="flex flex-wrap items-center gap-5 pt-2">
         <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
-          {pending ? "Sending…" : "Request my audit"}
+          {pending ? "Sending…" : intent === "call" ? "Request a call" : "Request my audit"}
           <span className="arrow" aria-hidden="true">
             →
           </span>
         </button>
-        <p className="text-sm text-muted">Two audit slots a week. No newsletter, no spam.</p>
+        <p className="text-sm text-muted">{intent === "call" ? "A short, no-pressure chat. No newsletter, no spam." : "Audit slots are limited. No newsletter, no spam."}</p>
       </div>
     </form>
   );

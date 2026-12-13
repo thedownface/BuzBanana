@@ -25,7 +25,7 @@ Without `RESEND_API_KEY` in dev, audit submissions are logged to the terminal in
 | Audit form → email | `components/AuditForm.tsx` + `app/audit/actions.ts` |
 | RTO calculator | `components/RtoCalculator.tsx` |
 | Design tokens (colours, type, buttons, motion) | `app/globals.css` |
-| Fonts | Cabinet Grotesk + Satoshi (Fontshare, ITF Free Font License) in `app/fonts/`; JetBrains Mono via `next/font/google` |
+| Fonts | Zodiak (headlines, logo) + Switzer (text), Fontshare, ITF Free Font License, in `app/fonts/`; JetBrains Mono via `next/font/google` |
 
 To add a post, drop a new `.mdx` file into `content/blog/`. It is picked up by the blog index, the sitemap and the OG image generator automatically. Inside a post you can use `<Callout>…</Callout>` and `<Big label="…">₹4.2L</Big>`.
 
@@ -44,4 +44,5 @@ To add a post, drop a new `.mdx` file into `content/blog/`. It is picked up by t
 
 - `site.social` in `lib/site.ts` (LinkedIn / Instagram / X URLs; empty ones are hidden).
 - `sources.*.href` in `lib/site.ts`: point each to the exact report page once you have the URL.
-- Replace pricing in `lib/site.ts` as you learn what clients pay.
+- `site.bookingUrl` in `lib/site.ts`: paste a Calendly / Cal.com link and every "Book a call" button uses it (until then they go to `/contact`).
+- Plans have no public prices; add them back in `lib/site.ts` / `components/PricingTable.tsx` once you have client references.

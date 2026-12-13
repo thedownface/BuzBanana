@@ -20,7 +20,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
       <BananaMark className="h-7 w-7 -rotate-12" />
-      <span className="font-display text-[1.35rem] font-black tracking-[-0.03em]">BuzBanana</span>
+      <span className="font-serif text-[1.5rem] font-semibold leading-none tracking-[-0.035em] text-ink">BuzBanana</span>
     </span>
   );
 }

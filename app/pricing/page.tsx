@@ -1,71 +1,84 @@
+import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { callHref, callIsExternal } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Container, PageHero, SectionLabel } from "@/components/ui";
 import { PricingTable } from "@/components/PricingTable";
 import { Faq } from "@/components/Faq";
-import { ClosingCta } from "@/components/ClosingCta";
 
 export const metadata = buildMetadata({
-  title: "Pricing: managed D2C profit analytics in INR",
+  title: "Plans: profit analytics built around your D2C brand",
   description:
-    "BuzBanana plans start at ₹30,000 a month. A paid 3–4 week pilot, Profit Pulse, Omnichannel P&L and CFO Pack. Priced in rupees, never by GMV or order count.",
+    "BuzBanana plans for D2C brands: Pilot, Profit Pulse, Omnichannel P&L and CFO Pack, each shaped around where you sell. Book a call for a custom quote.",
   path: "/pricing",
 });
 
-const rules = [
-  ["Billed monthly, in advance", "Quarterly prepay gets 10% off."],
-  ["Three-month minimum after the pilot", "Enough time for the numbers to change a decision."],
-  ["Setup fees cover onboarding", "Backfill, reconciliation and the walkthrough. Paid once."],
-  ["Never priced on GMV or orders", "Your bill doesn't go up because you had a good Diwali."],
-  ["Pilot fee credited", "If you continue after the pilot, it comes off month one."],
-  ["Five-times rule", "If the audit doesn't show recoverable margin worth five times the fee, don't buy."],
+const shapedBy = [
+  ["Where you sell", "Just your website, or marketplaces, quick-commerce apps and offline too."],
+  ["What you already use", "Your store, courier, payment gateway and ad accounts, whatever they are."],
+  ["How deep you want to go", "A clear daily profit number, or full payout checks and board-ready reports."],
+  ["How you like your numbers", "A live dashboard, email or WhatsApp updates, daily or weekly."],
+  ["Who needs to see them", "Just you, or your ops, finance and marketing teams as well."],
+  ["What's coming up", "A fundraise, a new channel, a launch, or simply a tighter month ahead."],
 ];
 
-const pricingFaqs = [
+const planFaqs = [
   {
-    q: "Why not just buy a US profit tool?",
-    a: "Most are priced in dollars, jump with order volume and don't know what COD, RTO, Flipkart settlements or Blinkit payment advices are. They're built for a different market.",
+    q: "Why isn't there a price list?",
+    a: "Because brands are too different for one. A website-only brand and one selling on five marketplaces need very different setups. A short call lets us quote for what you actually need, not an average.",
   },
   {
-    q: "What does an analyst cost in comparison?",
-    a: "A junior ecommerce analyst in India costs roughly ₹35,000 a month before tools, and usually can't build the data pipelines. BuzBanana is the pipelines, the models and the reporting, maintained.",
+    q: "Can we start small?",
+    a: "Yes. The free margin audit costs nothing, and the pilot is a short, fixed engagement with success criteria agreed up front. You decide on anything longer only after you've seen it work on your own data.",
   },
   {
-    q: "Can we start smaller?",
-    a: "Yes. The free audit costs nothing, and the paid pilot is a fixed 3–4 week engagement with written success criteria. You decide on a retainer only after you've seen it work on your own data.",
+    q: "Will it cost more as we grow?",
+    a: "Plans are priced on the work involved, not on your sales or order volume. A great festive season shouldn't put up your bill.",
   },
   {
-    q: "Do prices include GST?",
-    a: "No. Add 18% GST. You'll get a proper GST invoice, so if you're registered you can claim the input credit.",
+    q: "Why not just buy a self-serve profit app?",
+    a: "Most are built for US brands, charge more as your orders grow, and don't handle cash on delivery, returns or Indian marketplace and quick-commerce payouts. BuzBanana is set up and looked after for you.",
   },
 ];
 
-export default function PricingPage() {
+export default function PlansPage() {
   return (
     <>
       <JsonLd data={serviceSchema()} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Pricing", path: "/pricing" },
+          { name: "Plans", path: "/pricing" },
         ])}
       />
-      <PageHero eyebrow="Pricing · INR · excl. GST" title="Priced like a person, not a percentage.">
-        Start with a free audit. Then a short paid pilot on your own data. Only then a monthly plan, and only if the
-        numbers earned it.
+      <PageHero eyebrow="Plans · custom quotes" title="Built around your brand, not a price list.">
+        Every brand sells differently, so every plan is shaped around yours. Pick the closest fit below, then book a
+        short call and we&apos;ll send you a plan and quote that matches what you actually need.
       </PageHero>
 
-      <Container className="py-8">
+      <Container className="pb-4">
+        <div className="flex flex-wrap items-center gap-5">
+          <Link href={callHref} {...(callIsExternal ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-primary">
+            Book a call <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="/audit" className="link font-semibold">
+            Or start with a free margin audit
+          </Link>
+        </div>
+      </Container>
+
+      <Container className="py-12">
+        <h2 className="sr-only">Plan options</h2>
         <PricingTable />
       </Container>
 
       <Container className="py-20">
-        <SectionLabel>House rules</SectionLabel>
+        <SectionLabel>What shapes your plan</SectionLabel>
         <dl className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {rules.map(([t, b], i) => (
+          {shapedBy.map(([t, b], i) => (
             <div key={t} data-reveal style={{ "--d": i } as React.CSSProperties}>
-              <dt className="font-display text-2xl font-extrabold leading-tight">{t}</dt>
+              <dt className="font-serif text-2xl leading-tight">{t}</dt>
               <dd className="mt-2 text-muted">{b}</dd>
             </div>
           ))}
@@ -73,13 +86,28 @@ export default function PricingPage() {
       </Container>
 
       <Container className="pb-20">
-        <SectionLabel>Pricing questions</SectionLabel>
+        <SectionLabel>Questions about plans</SectionLabel>
         <div className="mt-8">
-          <Faq items={pricingFaqs} />
+          <Faq items={planFaqs} />
         </div>
       </Container>
 
-      <ClosingCta />
+      <section className="bg-banana text-on-banana">
+        <Container className="py-20 sm:py-28">
+          <p className="font-mono text-xs uppercase tracking-[0.08em] opacity-70">Custom plan · no obligation</p>
+          <h2 className="display display-lg mt-6 max-w-[15ch]">Tell us how you sell. We&apos;ll shape the plan.</h2>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Link
+              href={callHref}
+              {...(callIsExternal ? { target: "_blank", rel: "noopener" } : {})}
+              className="btn bg-[#111] text-[#FFD43B] shadow-[4px_4px_0_0_rgba(0,0,0,0.25)] hover:-translate-x-0.5 hover:-translate-y-0.5"
+            >
+              Book a call <span aria-hidden="true">→</span>
+            </Link>
+            <p className="max-w-sm text-sm">A short, no-pressure conversation. You get a plan and a quote afterwards.</p>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

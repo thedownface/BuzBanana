@@ -13,11 +13,11 @@ export const metadata = buildMetadata({
 
 const practices = [
   {
-    t: "Read-only, everywhere",
+    t: "View-only, everywhere",
     b: "Every connection uses read-only scopes. Nothing BuzBanana runs can edit an order, change a price, pause an ad or move money.",
   },
   {
-    t: "No customer PII kept",
+    t: "No customer details kept",
     b: "Names, phone numbers and email addresses are hashed or dropped as data arrives. The margin and RTO maths only needs pincode, city and a hashed customer ID.",
   },
   {
@@ -65,7 +65,7 @@ export default function SecurityPage() {
           {practices.map((p, i) => (
             <div key={p.t} data-reveal style={{ "--d": i % 4 } as React.CSSProperties} className="bg-bg p-7 sm:p-9">
               <p className="num text-sm text-muted">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="font-display mt-3 text-2xl font-extrabold">{p.t}</h2>
+              <h2 className="font-serif mt-3 text-2xl">{p.t}</h2>
               <p className="mt-3 text-muted">{p.b}</p>
             </div>
           ))}
@@ -75,7 +75,7 @@ export default function SecurityPage() {
       <Container className="py-16">
         <SectionLabel>On paper</SectionLabel>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <h2 className="display display-md lg:col-span-5">Every client signs the same three documents.</h2>
+          <h2 className="display display-md lg:col-span-5">Every client signs the same set of documents.</h2>
           <ul className="space-y-6 lg:col-span-7">
             <li>
               <h3 className="text-lg font-bold">Master services agreement</h3>

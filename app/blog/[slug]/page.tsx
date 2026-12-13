@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props) {
       description: m.description,
       path: `/blog/${m.slug}`,
       type: "article",
+      // Long headlines skip the " · BuzBanana" suffix so Google doesn't truncate them.
+      absoluteTitle: m.title.length > 55,
       publishedTime: m.date,
       modifiedTime: m.updated ?? m.date,
     }),
@@ -44,7 +46,7 @@ const components = {
       <a href={href} target="_blank" rel="noopener" {...rest} />
     ),
   Callout: ({ children }: { children: React.ReactNode }) => (
-    <aside className="note my-8 rotate-[-0.6deg] rounded-sm p-5 not-italic [&>p]:m-0">{children}</aside>
+    <aside className="note my-8 rounded-sm p-5 not-italic [&>p]:m-0">{children}</aside>
   ),
   Big: ({ children, label }: { children: React.ReactNode; label?: string }) => (
     <div className="my-10 border-y border-rule py-6">
@@ -103,7 +105,7 @@ export default async function PostPage({ params }: Props) {
             {others.map((p) => (
               <li key={p.slug}>
                 <Link href={`/blog/${p.slug}`} className="group block">
-                  <h2 className="font-display text-2xl font-extrabold leading-tight decoration-banana decoration-4 underline-offset-4 group-hover:underline">
+                  <h2 className="font-serif text-2xl leading-tight decoration-banana decoration-4 underline-offset-4 group-hover:underline">
                     {p.title}
                   </h2>
                   <p className="mt-2 text-sm text-muted">{p.readingMinutes} min read</p>

@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/audit", priority: 0.9, freq: "monthly" },
     { path: "/rto-calculator", priority: 0.9, freq: "monthly" },
     { path: "/pricing", priority: 0.8, freq: "monthly" },
+    { path: "/contact", priority: 0.8, freq: "monthly" },
     { path: "/how-it-works", priority: 0.7, freq: "monthly" },
     { path: "/security", priority: 0.6, freq: "monthly" },
     { path: "/about", priority: 0.5, freq: "monthly" },

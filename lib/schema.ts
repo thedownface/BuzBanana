@@ -67,9 +67,8 @@ export function serviceSchema() {
           "@type": "Offer",
           name: p.name,
           description: p.blurb,
-          price: p.priceValue,
-          priceCurrency: "INR",
           url: `${site.url}/pricing#${p.id}`,
+          itemOffered: { "@type": "Service", name: `${site.name} ${p.name}`, description: p.blurb },
         })),
       ],
     },
@@ -112,7 +111,7 @@ export function calculatorSchema() {
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
     description:
-      "Work out what return-to-origin (RTO) on cash-on-delivery orders costs your D2C brand each month and each year, in rupees.",
+      "Work out what return-to-origin (RTO) on cash-on-delivery orders costs your D2C brand each month and each year.",
     publisher: { "@id": orgId },
   };
 }
