@@ -11,11 +11,23 @@ export const site = {
   city: "Bengaluru",
   region: "Karnataka",
   country: "IN",
-  email: "hello@buzbanana.com",
+  email: "info@buzbanana.com",
+  // Shown on the contact page and footer. `tel` is the dialable form.
+  phones: [
+    { label: "+91 91132 50660", tel: "+919113250660" },
+    { label: "+91 95711 15950", tel: "+919571115950" },
+  ],
+  team: [
+    { name: "Faizan Khan", email: "faizan.khan@buzbanana.com" },
+    { name: "Chankit Singh", email: "chankit.singh@buzbanana.com" },
+  ],
   founder: {
     name: "Faizan",
     role: "Founder. Data engineer.",
   },
+  // Web3Forms access key: audit and call requests are emailed to the inbox this key belongs to.
+  // It is meant to be public (it only allows sending to that inbox).
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "d86c7a95-d3d1-4193-b8db-e76c0d4af1f4",
   // Paste a Calendly / Cal.com / Google Calendar booking link here. While it's empty,
   // every "Book a call" button goes to the /contact form instead.
   bookingUrl: "",

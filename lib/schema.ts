@@ -14,6 +14,15 @@ export function organizationSchema() {
         url: site.url,
         logo: `${site.url}/icon.svg`,
         email: site.email,
+        telephone: site.phones[0].tel,
+        contactPoint: site.phones.map((p) => ({
+          "@type": "ContactPoint",
+          telephone: p.tel,
+          email: site.email,
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["en", "hi"],
+        })),
         description: site.description,
         address: {
           "@type": "PostalAddress",

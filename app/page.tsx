@@ -4,13 +4,12 @@ import { faqSchema, serviceSchema } from "@/lib/schema";
 import { callHref, sources, stats } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Container, CtaButton, SectionHead, SectionLabel, SourceNote } from "@/components/ui";
-import { DashboardPreview } from "@/components/DashboardPreview";
-import { DigestPhone } from "@/components/DigestPhone";
+import { HeroDashboard } from "@/components/HeroDashboard";
+import { GlassFeatures } from "@/components/GlassFeatures";
 import { CmLadder } from "@/components/CmLadder";
 import { Marquee } from "@/components/Marquee";
 import { Faq } from "@/components/Faq";
 import { PricingTable } from "@/components/PricingTable";
-import { Scribble } from "@/components/Scribble";
 import { ClosingCta } from "@/components/ClosingCta";
 
 export const metadata = buildMetadata({
@@ -66,45 +65,93 @@ export default function Home() {
       <JsonLd data={faqSchema()} />
 
       {/* ---------- Hero ---------- */}
-      <section className="aurora relative overflow-hidden">
+      <section className="relative overflow-hidden">
+        <div aria-hidden="true" className="aurora absolute inset-0" />
         <div aria-hidden="true" className="grid-lines absolute inset-0" />
-        <Container className="hero-fit relative flex flex-col justify-center py-8 lg:py-10">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="hero-copy flex flex-col justify-center lg:col-span-6">
-              <SectionLabel>Profit analytics for growing D2C brands</SectionLabel>
-              <h1 className="display hero-title metal mt-[2.6svh]">
-                Your ROAS looks great. Your <Scribble><em>margin</em></Scribble> doesn&apos;t.
-              </h1>
-              <p className="lede mt-[3svh] max-w-xl text-muted">
-                BuzBanana shows what you really earn on every order, after returns, courier costs, marketplace fees and
-                ads. Across your website, marketplaces and quick-commerce apps, on a live dashboard or a short update by
-                email or WhatsApp.
-              </p>
-              <div className="mt-[4svh] flex flex-wrap items-center gap-3">
-                <CtaButton>Get a free margin audit</CtaButton>
-                <CtaButton href={callHref} variant="ghost">
-                  Book a call
-                </CtaButton>
-              </div>
-              <p className="mt-[2.4svh] flex items-center gap-2 text-sm text-muted">
-                <svg viewBox="0 0 16 16" className="h-4 w-4 text-accent" aria-hidden="true">
-                  <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Free, view-only access. You keep the report either way.
-              </p>
-            </div>
-            <div className="hero-visual pb-10 lg:col-span-6 lg:pb-0">
-              <DashboardPreview />
-            </div>
+        {/* Framing light: emerald + gold shapes either side of the product, like landscape around a window */}
+        <div aria-hidden="true" className="pointer-events-none absolute -left-[14vw] top-[52svh] h-[70svh] w-[44vw] rounded-[45%] bg-gradient-to-tr from-accent/45 via-[#7fb39b]/30 to-lemon/40 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-[12vw] top-[48svh] h-[70svh] w-[42vw] rounded-[45%] bg-gradient-to-tl from-gold/70 via-lemon/50 to-transparent blur-3xl" />
+
+        <Container className="relative pt-[7svh] text-center">
+          <div className="flex justify-center">
+            <SectionLabel>Profit analytics for growing D2C brands</SectionLabel>
+          </div>
+          <h1 className="display hero-headline mx-auto mt-[2.6svh] max-w-[16ch]">
+            <span className="fade-line block">Your ROAS looks great.</span>
+            <span className="metal block">
+              Your margin doesn&apos;t.
+            </span>
+          </h1>
+          <p className="lede mx-auto mt-[2.8svh] max-w-2xl text-muted">
+            BuzBanana shows what you really earn on every order, after returns, courier costs, marketplace fees and
+            ads, across every channel you sell on.
+          </p>
+          <div className="mt-[3.6svh] flex flex-wrap items-center justify-center gap-3">
+            <CtaButton>Get a free margin audit</CtaButton>
+            <CtaButton href={callHref} variant="ghost">
+              Book a call
+            </CtaButton>
           </div>
         </Container>
+
+        <div className="relative z-10 mt-[6svh] px-4 pb-16 sm:px-6 lg:px-10">
+          <div className="relative mx-auto max-w-[1120px]">
+            <HeroDashboard />
+          </div>
+        </div>
+
       </section>
 
       <Marquee />
 
+      {/* ---------- What you get ---------- */}
+      <section id="what-you-get" className="scroll-mt-20">
+        <Container className="py-20 sm:py-28">
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <SectionLabel>What you get</SectionLabel>
+              <h2 className="display display-md mt-5">
+                Clarity and control over every part of your margin.
+              </h2>
+            </div>
+            <p className="lede text-muted lg:col-span-4 lg:col-start-9">
+              Not endless dashboards nobody opens. A few clear views of your real profit, plus a short update wherever
+              you&apos;ll actually see it.
+            </p>
+          </div>
+          <div className="mt-16">
+            <GlassFeatures />
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <MiniCard title="Profit by product" body="Every product with a plain verdict: push it, fix it, or stop selling it.">
+              <div className="flex flex-wrap gap-2">
+                <span className="chip !border-accent/30 !bg-accent-soft text-accent">Push · 12</span>
+                <span className="chip !border-gold/60 !bg-[#fff7d6] text-[#7a5b00]">Fix · 7</span>
+                <span className="chip !border-loss/25 !bg-[#fdecea] text-loss">Stop · 3</span>
+              </div>
+            </MiniCard>
+            <MiniCard title="Repeat customers" body="How much profit, not just revenue, each month's new customers bring over time.">
+              <div className="flex h-10 items-end gap-1.5" aria-hidden="true">
+                {[30, 42, 51, 58, 66, 71, 77, 82].map((h, i) => (
+                  <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-accent to-[#4f8f74]" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </MiniCard>
+            <MiniCard title="Your profit update" body="The short version, daily or weekly, on the channel you already check.">
+              <div className="flex flex-wrap gap-2">
+                <span className="chip">Email</span>
+                <span className="chip">WhatsApp</span>
+                <span className="chip">Live dashboard</span>
+              </div>
+            </MiniCard>
+          </div>
+        </Container>
+      </section>
+
       {/* ---------- The leak ---------- */}
       <Container className="py-20 sm:py-28">
-        <SectionHead kicker="The leak" title={<>Your margin gets spent where <em>no single tool</em> looks.</>} align="center">
+        <SectionHead kicker="The leak" title="Your margin leaks in places no single tool checks." align="center">
           Four places profit quietly disappears between the sale and your bank account.
         </SectionHead>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -142,7 +189,7 @@ export default function Home() {
       {/* ---------- The ladder ---------- */}
       <section className="bg-surface pt-20 sm:pt-28">
         <Container>
-          <SectionHead kicker="Where ₹1,000 goes" title={<>Follow one order <em>all the way</em> to the bank.</>}>
+          <SectionHead kicker="Where ₹1,000 goes" title="Follow one order all the way to the bank.">
             Scroll to watch an ordinary order lose its margin, one cost at a time.
           </SectionHead>
         </Container>
@@ -151,98 +198,11 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ---------- What you get: bento ---------- */}
-      <Container className="py-20 sm:py-28">
-        <SectionHead kicker="What you get" title={<>Clear screens. <em>One short update.</em></>} align="center">
-          Not endless dashboards nobody opens. A few clear screens that answer the questions you actually ask.
-        </SectionHead>
-
-        <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
-          <Tile title="Daily profit" body="What you actually made yesterday after every cost, and how the month is tracking." d={0}>
-            <div className="flex items-end justify-between">
-              <p className="display text-5xl">₹1.9L</p>
-              <span className="chip text-accent">▲ 12% vs last week</span>
-            </div>
-          </Tile>
-
-          <Tile title="Profit by channel" body="Your website, marketplaces and quick-commerce apps side by side, after each one takes its cut." d={1}>
-            <div className="space-y-2">
-              {[
-                ["Website", 82, "bg-accent"],
-                ["Amazon", 56, "bg-accent/60"],
-                ["Blinkit", 28, "bg-gold"],
-              ].map(([n, w, c]) => (
-                <div key={n as string} className="flex items-center gap-3 text-sm">
-                  <span className="w-16 text-muted">{n}</span>
-                  <span className="h-2 flex-1 rounded-full bg-surface">
-                    <span className={`block h-full rounded-full ${c}`} style={{ width: `${w}%` }} />
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Tile>
-
-          {/* Tall tile: the update, as a phone */}
-          <div
-            data-reveal
-            style={{ "--d": 2 } as React.CSSProperties}
-            className="aurora aurora-soft card relative flex flex-col overflow-hidden p-7 lg:row-span-2"
-          >
-            <h3 className="text-xl font-semibold">Your profit update</h3>
-            <p className="mt-2 text-muted">
-              The short version, wherever you&apos;ll see it: email, WhatsApp or your dashboard. Daily or weekly.
-            </p>
-            <div className="mt-8 flex flex-1 items-end justify-center">
-              <div className="w-full max-w-[300px] [zoom:0.86]">
-                <DigestPhone />
-              </div>
-            </div>
-          </div>
-
-          <Tile title="Profit by product" body="Every product with a plain verdict: push it, fix its price or costs, or stop selling it." d={3}>
-            <div className="flex flex-wrap gap-2">
-              <span className="chip !border-accent/30 !bg-accent-soft text-accent">Push · 12</span>
-              <span className="chip !border-gold/60 !bg-[#fff7d6] text-[#7a5b00]">Fix · 7</span>
-              <span className="chip !border-loss/25 !bg-[#fdecea] text-loss">Stop · 3</span>
-            </div>
-          </Tile>
-
-          <Tile
-            title="Returns & cash on delivery"
-            body="Which cities, couriers and campaigns bring orders that come back, and exactly what that costs."
-            d={4}
-          >
-            <div className="flex items-center justify-between rounded-xl border border-rule bg-bg px-4 py-3 text-sm">
-              <span>Patna &amp; Gaya pincodes</span>
-              <span className="font-mono text-loss">41% returned</span>
-            </div>
-          </Tile>
-        </div>
-
-        <div data-reveal className="card mt-4 flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="text-xl font-semibold">Repeat customers</h3>
-            <p className="mt-2 max-w-xl text-muted">
-              Who comes back, and how much profit, not just revenue, each month&apos;s new customers bring over time.
-            </p>
-          </div>
-          <div className="flex items-end gap-1.5" aria-hidden="true">
-            {[30, 42, 51, 58, 66, 71, 77, 82].map((h, i) => (
-              <span
-                key={i}
-                className="bar-grow w-5 rounded-md bg-gradient-to-t from-accent to-[#3f8a72]"
-                style={{ height: `${h * 0.9}px`, "--i": i } as React.CSSProperties}
-              />
-            ))}
-          </div>
-        </div>
-      </Container>
-
       {/* ---------- How it works ---------- */}
       <section className="bg-surface py-20 sm:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead kicker="How it works" title={<>Up and running fast. <em>Every number cross-checked.</em></>} />
+            <SectionHead kicker="How it works" title="Up and running fast, with every number cross-checked." />
             <Link href="/how-it-works" className="link font-semibold">
               The full onboarding plan →
             </Link>
@@ -265,7 +225,7 @@ export default function Home() {
       {/* ---------- Plans ---------- */}
       <section className="aurora aurora-soft py-20 sm:py-28">
         <Container>
-          <SectionHead kicker="Plans" title={<>A plan built around <em>how you sell.</em></>} align="center">
+          <SectionHead kicker="Plans" title="A plan built around how you sell." align="center">
             Tell us where you sell and what you need. We&apos;ll send a plan and quote that fits.
           </SectionHead>
           <div className="mt-14">
@@ -284,7 +244,7 @@ export default function Home() {
       <Container className="py-20 sm:py-28">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead kicker="Your data" title={<>View-only. Private. <em>Yours.</em></>} />
+            <SectionHead kicker="Your data" title="Your data stays yours." />
             <Link href="/security" className="link mt-8 inline-block font-semibold">
               How your data is handled →
             </Link>
@@ -310,7 +270,7 @@ export default function Home() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <SectionHead kicker="Fair questions" title={<>Things founders <em>ask first.</em></>} />
+              <SectionHead kicker="Fair questions" title="Questions founders ask first." />
             </div>
             <div className="lg:col-span-8">
               <Faq />
@@ -339,7 +299,7 @@ function Stat({
 }) {
   return (
     <div data-reveal style={{ "--d": d } as React.CSSProperties} className="card card-lift flex flex-col p-6">
-      <p className="display text-[clamp(3rem,5vw,4.25rem)] leading-none">{big}</p>
+      <p className="display whitespace-nowrap text-[clamp(2.5rem,3.9vw,3.6rem)] leading-none">{big}</p>
       <h3 className="mt-4 font-semibold">{title}</h3>
       <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{body}</p>
       <SourceNote source={source} className="mt-auto pt-5" />
@@ -347,11 +307,11 @@ function Stat({
   );
 }
 
-function Tile({ title, body, children, d }: { title: string; body: string; children: React.ReactNode; d: number }) {
+function MiniCard({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
   return (
-    <div data-reveal style={{ "--d": d } as React.CSSProperties} className="card card-lift flex flex-col justify-between gap-8 p-7">
+    <div data-reveal className="card card-lift flex flex-col justify-between gap-6 p-6">
       <div>
-        <h3 className="text-xl font-semibold">{title}</h3>
+        <h3 className="text-lg font-semibold">{title}</h3>
         <p className="mt-2 leading-relaxed text-muted">{body}</p>
       </div>
       {children}

@@ -1,20 +1,89 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import { submitAudit, type AuditState } from "@/app/audit/actions";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { leadSchema } from "@/lib/lead";
+import { site } from "@/lib/site";
 
 const channelOptions = ["Amazon", "Flipkart", "Myntra", "Nykaa", "Blinkit", "Zepto", "Instamart", "Offline / retail"];
 
 const field =
   "mt-2 w-full rounded-xl border border-rule bg-bg px-4 py-3 text-base outline-none transition focus:border-fg focus:ring-2 focus:ring-banana";
 
+type State = { status: "idle" | "ok" | "error"; message?: string; fieldErrors?: Record<string, string> };
+
 export function AuditForm({ intent = "audit" }: { intent?: "audit" | "call" }) {
-  const [state, action, pending] = useActionState<AuditState, FormData>(submitAudit, { status: "idle" });
-  // Records when the form became interactive (bot check). A ref avoids a re-render.
-  const startedAt = useRef<HTMLInputElement>(null);
+  const [state, setState] = useState<State>({ status: "idle" });
+  const [pending, setPending] = useState(false);
+  // When the form became interactive. Submits faster than 3s are treated as bots.
+  const startedAt = useRef(0);
   useEffect(() => {
-    if (startedAt.current) startedAt.current.value = String(Date.now());
+    startedAt.current = Date.now();
   }, []);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+
+    // Bot traps: a hidden field humans never fill, and a minimum time on the page.
+    if (fd.get("botcheck") || Date.now() - startedAt.current < 3000) {
+      setState({ status: "ok" });
+      return;
+    }
+
+    const parsed = leadSchema.safeParse({
+      name: fd.get("name"),
+      email: fd.get("email"),
+      brand: fd.get("brand"),
+      website: fd.get("website") ?? "",
+      phone: fd.get("phone") ?? "",
+      revenue: fd.get("revenue"),
+      cod: fd.get("cod"),
+      channels: fd.getAll("channels").map(String),
+      note: fd.get("note") ?? "",
+    });
+    if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) fieldErrors[String(issue.path[0])] ??= issue.message;
+      setState({ status: "error", message: "A couple of fields need another look.", fieldErrors });
+      return;
+    }
+
+    const d = parsed.data;
+    const kind = intent === "call" ? "Call request" : "Audit request";
+    setPending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.web3formsKey,
+          subject: `${kind}: ${d.brand} (₹${d.revenue} Cr, COD ${d.cod}%)`,
+          from_name: "BuzBanana website",
+          "Request type": kind,
+          name: d.name,
+          email: d.email, // Web3Forms uses this as the reply-to address
+          Brand: d.brand,
+          Website: d.website || "-",
+          WhatsApp: d.phone || "-",
+          "Annual revenue (₹ Cr)": d.revenue,
+          "COD share (%)": d.cod,
+          Channels: d.channels.join(", ") || "-",
+          Note: d.note || "-",
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error(`Web3Forms ${res.status}`);
+      setState({ status: "ok" });
+    } catch (err) {
+      console.error("[form] send failed", err);
+      setState({
+        status: "error",
+        message: `Something broke on our side. Please email ${site.email} or call ${site.phones[0].label} instead.`,
+      });
+    } finally {
+      setPending(false);
+    }
+  }
 
   if (state.status === "ok") {
     return (
@@ -22,8 +91,8 @@ export function AuditForm({ intent = "audit" }: { intent?: "audit" | "call" }) {
         <p className="display text-5xl">Got it.</p>
         <p className="mt-4 text-lg">
           {intent === "call"
-            ? "I'll reply within one working day with a few times for a call. Bring your questions; no slides, no pressure."
-            : "I'll reply within one working day with a short access checklist. Nothing gets connected until you say so."}
+            ? "We'll reply within one working day with a few times for a call. Bring your questions; no slides, no pressure."
+            : "We'll reply within one working day with a short access checklist. Nothing gets connected until you say so."}
         </p>
       </div>
     );
@@ -37,14 +106,12 @@ export function AuditForm({ intent = "audit" }: { intent?: "audit" | "call" }) {
     ) : null;
 
   return (
-    <form action={action} className="space-y-6" noValidate>
-      {/* bot traps */}
-      <input ref={startedAt} type="hidden" name="t" defaultValue="0" />
-      <input type="hidden" name="intent" value={intent} />
+    <form onSubmit={onSubmit} className="space-y-6" noValidate>
+      {/* bot trap: hidden from people, filled in by bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
-          Company URL
-          <input type="text" name="company_url" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input type="checkbox" name="botcheck" tabIndex={-1} />
         </label>
       </div>
 
@@ -120,7 +187,7 @@ export function AuditForm({ intent = "audit" }: { intent?: "audit" | "call" }) {
       </label>
 
       <label className="block font-semibold">
-        Anything I should know? <span className="font-normal text-muted">(optional)</span>
+        Anything we should know? <span className="font-normal text-muted">(optional)</span>
         <textarea name="note" rows={3} className={field} placeholder="e.g. our Blinkit payouts never match the POs" />
       </label>
 

@@ -40,11 +40,18 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="display text-[2.4rem] leading-[1.05]">
-              Know what you <em>actually</em> made yesterday.
+              Know what you actually made yesterday.
             </p>
             <a href={`mailto:${site.email}`} className="link mt-4 inline-block text-lg">
               {site.email}
             </a>
+            <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-muted">
+              {site.phones.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`} className="transition-colors hover:text-accent">
+                  {p.label}
+                </a>
+              ))}
+            </p>
             {social.length > 0 && (
               <div className="mt-3 flex gap-4 text-sm">
                 {social.map(([name, url]) => (

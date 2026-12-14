@@ -55,12 +55,43 @@ export default function ContactPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-10 text-muted">
-              Prefer email? Write to{" "}
-              <a href={`mailto:${site.email}`} className="link text-fg">
-                {site.email}
-              </a>
-              . Want to see your numbers first?{" "}
+            <div className="card mt-10 rounded-3xl p-6">
+              <p className="eyebrow">Talk to us directly</p>
+              <ul className="mt-4 space-y-3">
+                <li>
+                  <a href={`mailto:${site.email}`} className="link text-lg text-fg">
+                    {site.email}
+                  </a>
+                </li>
+                {site.phones.map((p) => (
+                  <li key={p.tel} className="flex flex-wrap items-baseline gap-x-4">
+                    <a href={`tel:${p.tel}`} className="link text-lg text-fg">
+                      {p.label}
+                    </a>
+                    <a
+                      href={`https://wa.me/${p.tel.replace("+", "")}`}
+                      target="_blank"
+                      rel="noopener"
+                      className="text-sm text-muted transition-colors hover:text-accent"
+                    >
+                      WhatsApp →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-5 space-y-1.5 border-t border-rule pt-5 text-sm text-muted">
+                {site.team.map((m) => (
+                  <li key={m.email}>
+                    {m.name} ·{" "}
+                    <a href={`mailto:${m.email}`} className="link text-fg">
+                      {m.email}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-8 text-muted">
+              Want to see your numbers first?{" "}
               <Link href="/audit" className="link text-fg">
                 Start with a free margin audit
               </Link>

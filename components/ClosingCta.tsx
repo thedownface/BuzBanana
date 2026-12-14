@@ -10,7 +10,7 @@ export function ClosingCta() {
         <Container className="relative py-20 text-center sm:py-28">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#5a4a00]">Margin Leak Audit · free</p>
           <h2 className="display display-lg mx-auto mt-6 max-w-[16ch]">
-            Find out what you <em>actually</em> made last quarter.
+            Find out what you actually made last quarter.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-[#3d3500]">
             What you really make per order, cash on delivery vs prepaid, where returns hurt most, and your least profitable

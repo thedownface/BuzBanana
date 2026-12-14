@@ -1,13 +1,13 @@
 # BuzBanana: buzbanana.com
 
 Marketing site for BuzBanana, a managed RTO-adjusted contribution margin P&L for Indian D2C brands.
-Next.js (App Router) · Tailwind v4 · MDX notes · Resend · Vercel.
+Next.js (App Router) · Tailwind v4 · MDX notes · Web3Forms · Vercel.
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # add your Resend key and inbox
+cp .env.example .env.local   # optional: override the Web3Forms key
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production check
 ```
@@ -33,7 +33,7 @@ To add a post, drop a new `.mdx` file into `content/blog/`. It is picked up by t
 
 1. **Before going public:** clear the employment-contract / outside-work question (see research plan, week 1).
 2. Vercel → import the repo → add env vars from `.env.example` → add the `buzbanana.com` domain (redirect `www` → apex).
-3. Resend → verify `buzbanana.com` (SPF/DKIM DNS records) so `AUDIT_FROM_EMAIL` can send.
+3. Forms → audit and call requests go through Web3Forms (key in `lib/site.ts`, or `NEXT_PUBLIC_WEB3FORMS_KEY`). They arrive at the inbox the key was created with.
 4. Google Search Console → add a **Domain** property (DNS TXT) → submit `https://buzbanana.com/sitemap.xml` → URL Inspection → "Request indexing" for `/`, `/audit`, `/rto-calculator` and each post.
 5. Bing Webmaster Tools → import from Search Console.
 6. Google Business Profile → service-area business, Bengaluru, category "Business management consultant" / "Software company", website link.
